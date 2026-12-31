@@ -230,4 +230,8 @@ UNIQUE `(user_id, blocked_user_id)`; CHECK `user_id <> blocked_user_id`.
 Модели → `alembic revision --autogenerate` (env.py на sync-движке, URL из конфига с
 `.replace("%", "%%")`) → ручная проверка миграции → `upgrade head` → правка этого дока
 в том же PR. Смоук-тест стережёт список таблиц и таймзоны всех DateTime-колонок.
-Round-trip тест миграций (upgrade→downgrade→upgrade) — следующий PR, владелец QA.
+CI проверяет upgrade → check → downgrade base → upgrade на одноразовой БД.
+Ревизия a6c231ae8701 добавляет ck_social_matches_status. До обновления проверьте
+SELECT id, status FROM social_matches WHERE status NOT IN ('active', 'closed').
+Если запрос вернул строки, согласуйте их исправление до миграции. Ревизия
+не меняет данные автоматически. Прикладные правила из раздела 5 остаются планом.

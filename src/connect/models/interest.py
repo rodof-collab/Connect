@@ -34,7 +34,5 @@ class Interest(Base):
 
     __table_args__ = (
         UniqueConstraint("user_id", "team_id", "kind", name="uq_interests_pair_kind"),
-        CheckConstraint(
-            "kind IN ('application','invitation')", name="ck_interests_kind"
-        ),
+        CheckConstraint("kind IN ('application','invitation')", name="ck_interests_kind"),
     )

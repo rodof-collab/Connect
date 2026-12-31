@@ -25,6 +25,4 @@ def test_timestamps_are_tz_aware():
     for table in Base.metadata.tables.values():
         for col in table.columns:
             if isinstance(col.type, DateTime):
-                assert col.type.timezone is True, (
-                    f"{table.name}.{col.name} без таймзоны"
-                )
+                assert col.type.timezone is True, f"{table.name}.{col.name} без таймзоны"

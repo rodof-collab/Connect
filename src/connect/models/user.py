@@ -25,12 +25,8 @@ class User(Base):
     tg_id: Mapped[int] = mapped_column(BigInteger, nullable=False, unique=True)
     username: Mapped[str | None] = mapped_column(String(64))
     mode: Mapped[str | None] = mapped_column(String(20))
-    role: Mapped[str] = mapped_column(
-        String(20), nullable=False, server_default=text("'user'")
-    )
-    is_banned: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default=text("false")
-    )
+    role: Mapped[str] = mapped_column(String(20), nullable=False, server_default=text("'user'"))
+    is_banned: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
     is_registered: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=text("false")
     )
@@ -38,13 +34,9 @@ class User(Base):
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
 
-    profile: Mapped["Profile | None"] = relationship(
-        back_populates="user", uselist=False
-    )
+    profile: Mapped["Profile | None"] = relationship(back_populates="user", uselist=False)
 
     __table_args__ = (
         CheckConstraint("role IN ('user','moderator','admin')", name="ck_users_role"),
-        CheckConstraint(
-            "mode IN ('seeker','recruiter','social')", name="ck_users_mode"
-        ),
+        CheckConstraint("mode IN ('seeker','recruiter','social')", name="ck_users_mode"),
     )

@@ -32,9 +32,7 @@ class Team(Base):
         ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True
     )
     max_members: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    is_active: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default=text("true")
-    )
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
@@ -53,15 +51,11 @@ class TeamMember(Base):
     team_id: Mapped[int] = mapped_column(
         ForeignKey("teams.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    role: Mapped[str] = mapped_column(
-        String(20), nullable=False, server_default=text("'member'")
-    )
+    role: Mapped[str] = mapped_column(String(20), nullable=False, server_default=text("'member'"))
     joined_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
-    left_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    left_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     user: Mapped["User"] = relationship()
     team: Mapped["Team"] = relationship(back_populates="members")
@@ -74,7 +68,5 @@ class TeamMember(Base):
             unique=True,
             postgresql_where=text("left_at IS NULL"),
         ),
-        CheckConstraint(
-            "role IN ('owner','member','candidate')", name="ck_team_members_role"
-        ),
+        CheckConstraint("role IN ('owner','member','candidate')", name="ck_team_members_role"),
     )
