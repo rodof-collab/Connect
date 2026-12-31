@@ -1,9 +1,9 @@
 from logging.config import fileConfig
 
+from alembic import context
 from sqlalchemy import create_engine
 
 import connect.models  # noqa: F401  # РЕГИСТРИРУЕТ все модели в Base.metadata
-from alembic import context
 from connect.core.config import settings
 from connect.core.database import Base
 

@@ -9,7 +9,7 @@ repos:
       - id: no-commit-to-branch          # страховка поверх branch protection
         args: ["--branch", "main"]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.4.10
+    rev: v0.17.3
     hooks:
-      - id: ruff
+      - id: ruff-check
       - id: ruff-format

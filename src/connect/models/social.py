@@ -45,14 +45,13 @@ class SocialMatch(Base):
     user2_id: Mapped[int] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    status: Mapped[str] = mapped_column(
-        String(20), nullable=False, server_default=text("'active'")
-    )
+    status: Mapped[str] = mapped_column(String(20), nullable=False, server_default=text("'active'"))
     matched_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
 
     __table_args__ = (
         UniqueConstraint("user1_id", "user2_id", name="uq_social_matches_pair"),
+        CheckConstraint("status IN ('active','closed')", name="ck_social_matches_status"),
         CheckConstraint("user1_id < user2_id", name="ck_social_matches_order"),
     )
